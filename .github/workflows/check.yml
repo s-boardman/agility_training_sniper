@@ -22,9 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         # Set the repo variable ACCOUNTS to a JSON array of BookWhen account
-        # names, e.g. ["woofitsagility","someotherclub"]. Falls back to the
-        # default account when unset.
-        account: ${{ fromJSON(vars.ACCOUNTS || '["woofitsagility"]') }}
+        # names, e.g. ["woofitsagility","someotherclub"]. Nothing runs when
+        # ACCOUNTS is unset.
+        account: ${{ fromJSON(vars.ACCOUNTS || '[]') }}
     steps:
       - uses: actions/checkout@v4
 

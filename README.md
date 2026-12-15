@@ -20,8 +20,7 @@ Variables tab → New repository variable):
 
 The workflow's matrix expands over that list and checks every account in
 parallel. A new account always seeds its state on the first run, so adding one
-never triggers a notification flood. Leaving `ACCOUNTS` unset falls back to
-`woofitsagility` only.
+never triggers a notification flood. Nothing runs until `ACCOUNTS` is set.
 
 ## Setup
 
@@ -69,10 +68,10 @@ Optional extras (Settings → Secrets / Variables):
 Run locally (prints notifications instead of sending when `NTFY_TOPIC` is unset):
 
 ```bash
-uv run checker.py                                        # default account
+uv run checker.py woofitsagility                         # one account
 uv run checker.py club-a club-b                          # several accounts
 uv run checker.py https://bookwhen.com/someclub          # full URL
-NTFY_TOPIC=your-topic uv run checker.py                  # actually push
+NTFY_TOPIC=your-topic uv run checker.py woofitsagility   # actually push
 ```
 
 ## Notes & limits

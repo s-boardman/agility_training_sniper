@@ -8,7 +8,6 @@ Polls one or more BookWhen account pages and detects, per account:
 and pushes a notification to an ntfy.sh topic.
 
 Usage:
-    uv run checker.py                  # default account (woofitsagility)
     uv run checker.py woofitsagility   # account name -> https://bookwhen.com/<name>
     uv run checker.py club-a club-b    # any number of accounts
     uv run checker.py https://bookwhen.com/someclub   # full URL also works
@@ -34,7 +33,6 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
-DEFAULT_ACCOUNT = "woofitsagility"
 STATE_DIR = os.environ.get("STATE_DIR", "state")
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
@@ -229,9 +227,8 @@ def main() -> int:
     )
     parser.add_argument(
         "accounts",
-        nargs="*",
-        default=[DEFAULT_ACCOUNT],
-        help="BookWhen account name(s) or full URL(s); default: " + DEFAULT_ACCOUNT,
+        nargs="+",
+        help="BookWhen account name(s) or full URL(s)",
     )
     args = parser.parse_args()
 
