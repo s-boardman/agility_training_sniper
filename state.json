@@ -1,0 +1,29 @@
+{
+  "events": {
+    "ev-s0lbz-20270102000000": {
+      "bookable": false,
+      "first_seen": "2026-12-15T18:03:39Z",
+      "starts": "Sat 02 Jan 2027, 00:00",
+      "title": "New Year Base with Abi Doxford and Ian Law"
+    },
+    "ev-sbll1-20261219140000": {
+      "bookable": false,
+      "first_seen": "2026-12-15T18:03:39Z",
+      "starts": "Sat 19 Dec 2026, 14:00",
+      "title": "Agility Base with Ian Law - Grade 5-7 (Advanced)"
+    },
+    "ev-sr623-20261219093000": {
+      "bookable": false,
+      "first_seen": "2026-12-15T18:03:39Z",
+      "starts": "Sat 19 Dec 2026, 09:30",
+      "title": "Agility Base with Ian Law - Puppies, Young Dogs and Pre-comp"
+    },
+    "ev-stkmr-20261219114500": {
+      "bookable": false,
+      "first_seen": "2026-12-15T18:03:39Z",
+      "starts": "Sat 19 Dec 2026, 11:45",
+      "title": "Agility Base with Ian Law - Grade 2-4 (Novice)"
+    }
+  },
+  "updated": "2026-12-15T18:03:39Z"
+}
