@@ -2,9 +2,10 @@ name: Check BookWhen events
 
 on:
   schedule:
-    # Every 5 minutes (UTC). GitHub scheduled runs can be delayed a few
-    # minutes under load - that is normal.
-    - cron: "*/5 * * * *"
+    # At 5 minutes past the hour, hours 06:00-23:00 UTC.
+    # Note: Actions cron is always UTC - during British Summer Time this is
+    # 07:00-00:00 London time.
+    - cron: "5 6-23 * * *"
   workflow_dispatch:
 
 permissions:
