@@ -1,37 +1,44 @@
 #!/usr/bin/env python3
-"""BookWhen event watcher for https://bookwhen.com/woofitsagility
+"""BookWhen event watcher - e.g. for https://bookwhen.com/woofitsagility
 
-Polls the public booking page, detects:
+Polls one or more BookWhen account pages and detects, per account:
   1. New events posted to the agenda
   2. Existing events becoming bookable (transition from "Fully booked" to open)
 
 and pushes a notification to an ntfy.sh topic.
 
-Stdlib only - no dependencies. State is kept in state.json so it works both
-locally and in CI (GitHub Actions commits the state file back).
+Usage:
+    uv run checker.py                  # default account (woofitsagility)
+    uv run checker.py woofitsagility   # account name -> https://bookwhen.com/<name>
+    uv run checker.py club-a club-b    # any number of accounts
+    uv run checker.py https://bookwhen.com/someclub   # full URL also works
 
-Environment variables:
+Stdlib only - no dependencies. State is kept per account in
+state/<account>.json so it works both locally and in CI (GitHub Actions
+commits the state files back).
+
+Environment variables (per run):
   NTFY_TOPIC   (required to actually send; without it, notifications print to stdout)
   NTFY_SERVER  (optional, default https://ntfy.sh)
   NTFY_TOKEN   (optional, bearer token for a protected topic)
-  PAGE_URL     (optional, default https://bookwhen.com/woofitsagility)
-  STATE_FILE   (optional, default state.json)
+  PAGE_URL     (optional, overrides the URL for a single-account run)
+  STATE_DIR    (optional, default "state")
 """
 
+import argparse
 import json
 import os
 import re
 import sys
-import urllib.request
 import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 
-PAGE_URL = os.environ.get("PAGE_URL", "https://bookwhen.com/woofitsagility")
-STATE_FILE = os.environ.get("STATE_FILE", "state.json")
+DEFAULT_ACCOUNT = "woofitsagility"
+STATE_DIR = os.environ.get("STATE_DIR", "state")
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 NTFY_TOKEN = os.environ.get("NTFY_TOKEN", "")
-BOOKING_URL = os.environ.get("BOOKING_URL", PAGE_URL)
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) agility-training-sniper/1.0"
 
@@ -39,6 +46,13 @@ HTML_ENTITIES = {
     "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"',
     "&#39;": "'", "&rsquo;": "\u2019", "&nbsp;": " ",
 }
+
+
+def url_for_account(target: str) -> str:
+    """Accept an account name or a full BookWhen URL."""
+    if target.startswith("http://") or target.startswith("https://"):
+        return target
+    return f"https://bookwhen.com/{target.strip('/')}"
 
 
 def fetch(url: str) -> str:
@@ -111,7 +125,8 @@ def parse_events(html: str) -> dict:
     return events
 
 
-def notify(title: str, message: str) -> str:
+def notify(account: str, title: str, message: str, click_url: str) -> str:
+    title = f"[{account}] {title}"
     if not NTFY_TOPIC:
         return f"[dry-run, no NTFY_TOPIC] {title}: {message}"
     data = message.encode("utf-8")
@@ -120,7 +135,7 @@ def notify(title: str, message: str) -> str:
     req.add_header("Title", title.encode("ascii", "replace").decode("ascii"))
     req.add_header("Tags", "dog")
     req.add_header("Priority", "high")
-    req.add_header("Click", BOOKING_URL)
+    req.add_header("Click", click_url)
     if NTFY_TOKEN:
         req.add_header("Authorization", f"Bearer {NTFY_TOKEN}")
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -128,10 +143,10 @@ def notify(title: str, message: str) -> str:
     return f"sent ntfy: {title}: {message}"
 
 
-def load_state() -> dict:
-    if os.path.exists(STATE_FILE):
+def load_state(path: str) -> dict:
+    if os.path.exists(path):
         try:
-            with open(STATE_FILE, encoding="utf-8") as f:
+            with open(path, encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict) and isinstance(data.get("events"), dict):
                 return data
@@ -140,20 +155,28 @@ def load_state() -> dict:
     return {"events": {}}
 
 
-def main() -> int:
+def check_account(target: str) -> int:
+    """Check one account/page. Returns a process exit code."""
+    page_url = os.environ.get("PAGE_URL") or url_for_account(target)
+    account = target if not target.startswith("http") else (
+        page_url.split("bookwhen.com/", 1)[-1].strip("/") or target
+    )
+    state_file = os.path.join(STATE_DIR, f"{re.sub(r'[^A-Za-z0-9._-]', '_', account)}.json")
+
     try:
-        html = fetch(PAGE_URL)
+        html = fetch(page_url)
     except urllib.error.URLError as exc:
-        print(f"ERROR: could not fetch {PAGE_URL}: {exc}", file=sys.stderr)
+        print(f"ERROR: could not fetch {page_url}: {exc}", file=sys.stderr)
         return 1
 
     events = parse_events(html)
     if not events:
-        print("ERROR: parsed no events - page layout may have changed", file=sys.stderr)
+        print(f"ERROR: parsed no events for {page_url} - layout may have changed",
+              file=sys.stderr)
         return 1
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    state = load_state()
+    state = load_state(state_file)
     old = state["events"]
     first_run = not old
 
@@ -168,12 +191,12 @@ def main() -> int:
             if ev["bookable"]:
                 notifications.append((
                     "New event + booking OPEN",
-                    f'{ev["title"]}\n{ev["starts"]}\n{BOOKING_URL}',
+                    f'{ev["title"]}\n{ev["starts"]}\n{page_url}',
                 ))
             else:
                 notifications.append((
                     "New event posted",
-                    f'{ev["title"]}\n{ev["starts"]}\n{BOOKING_URL}',
+                    f'{ev["title"]}\n{ev["starts"]}\n{page_url}',
                 ))
         else:
             bookable_now = ev["bookable"] and not prev.get("bookable")
@@ -181,22 +204,39 @@ def main() -> int:
             if bookable_now:
                 notifications.append((
                     "Booking OPEN",
-                    f'{ev["title"]}\n{ev["starts"]}\n{BOOKING_URL}',
+                    f'{ev["title"]}\n{ev["starts"]}\n{page_url}',
                 ))
 
     state["updated"] = now
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(state_file, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2, sort_keys=True)
         f.write("\n")
 
-    print(f"checked {len(events)} events at {now}, "
+    print(f"[{account}] checked {len(events)} events at {now}, "
           f"{sum(1 for e in events.values() if e['bookable'])} bookable, "
           f"{len(notifications)} notification(s)")
 
     for title, message in notifications:
-        print(notify(title, message))
+        print(notify(account, title, message, page_url))
 
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Watch BookWhen accounts for new events and booking openings."
+    )
+    parser.add_argument(
+        "accounts",
+        nargs="*",
+        default=[DEFAULT_ACCOUNT],
+        help="BookWhen account name(s) or full URL(s); default: " + DEFAULT_ACCOUNT,
+    )
+    args = parser.parse_args()
+
+    codes = [check_account(t) for t in args.accounts]
+    return 0 if all(c == 0 for c in codes) else 1
 
 
 if __name__ == "__main__":

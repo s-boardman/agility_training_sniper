@@ -18,6 +18,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # Set the repo variable ACCOUNTS to a JSON array of BookWhen account
+        # names, e.g. ["woofitsagility","someotherclub"]. Falls back to the
+        # default account when unset.
+        account: ${{ fromJSON(vars.ACCOUNTS || '["woofitsagility"]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -31,12 +38,25 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
-        run: uv run --no-sync python checker.py
+        run: uv run --no-sync python checker.py "${{ matrix.account }}"
 
       - name: Persist state
+        env:
+          ACCOUNT: ${{ matrix.account }}
         run: |
           git config user.name "bookwhen-bot"
           git config user.email "bookwhen-bot@users.noreply.github.com"
-          git add state.json
-          git diff --cached --quiet || git commit -m "Update event state"
-          git push
+          git add state/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update event state ($ACCOUNT)"
+            # Parallel matrix jobs commit different state files and may race
+            # on push; rebase (no conflicts possible) and retry.
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin "$GITHUB_REF_NAME" && git push; then
+                exit 0
+              fi
+              echo "push failed (attempt $i), retrying..."
+              sleep $((i * 5))
+            done
+            exit 1
+          fi

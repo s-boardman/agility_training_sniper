@@ -1,14 +1,27 @@
 # agility-training-sniper
 
-Watches the Woofits Agility BookWhen page (https://bookwhen.com/woofitsagility)
-and pushes a phone notification when:
+Watches BookWhen booking pages (e.g. https://bookwhen.com/woofitsagility) and
+pushes a phone notification when:
 
 1. **A new event is posted** to the booking agenda
 2. **An existing event becomes bookable** (goes from "Fully booked" to open spots)
 
-Runs on GitHub Actions every 5 minutes; notifications arrive via
-[ntfy.sh](https://ntfy.sh) push. Managed with [uv](https://docs.astral.sh/uv/);
-the checker itself needs no third-party packages.
+Supports any number of BookWhen accounts, each checked in its own parallel
+GitHub Actions job. Notifications are prefixed with the account name, e.g.
+`[woofitsagility] Booking OPEN`.
+
+## Watching multiple accounts
+
+Set a repository **variable** (Settings → Secrets and variables → Actions →
+Variables tab → New repository variable):
+
+- Name: `ACCOUNTS`
+- Value: a JSON array of account names, e.g. `["woofitsagility", "rivercitysewing"]`
+
+The workflow's matrix expands over that list and checks every account in
+parallel. A new account always seeds its state on the first run, so adding one
+never triggers a notification flood. Leaving `ACCOUNTS` unset falls back to
+`woofitsagility` only.
 
 ## Setup
 
@@ -42,21 +55,24 @@ Optional extras (Settings → Secrets / Variables):
 
 ## How it works
 
-- `checker.py` fetches the BookWhen agenda page, which server-renders every
+- `checker.py` fetches each account's BookWhen page, which server-renders every
   upcoming event as a table row with a code like `ev-sr623-20261219093000`
   (the code contains the start date/time).
 - Rows showing BookWhen's `sold_out` icon ("Fully booked") are treated as not
   bookable; a row losing that icon means spots opened up.
-- Seen events are stored in `state.json`, which the workflow commits back to the
-  repo after each run. Delete `state.json` to make the next run re-seed quietly
-  (no notification flood).
+- Seen events are stored per account in `state/<account>.json`, which the
+  workflow commits back to the repo after each run (parallel jobs commit
+  different files and rebase-retry on push races). Delete an account's state
+  file to make the next run re-seed it quietly (no notification flood).
 - First run after a state reset never notifies — it only records what's live.
 
 Run locally (prints notifications instead of sending when `NTFY_TOPIC` is unset):
 
 ```bash
-uv run checker.py                            # dry-run to stdout
-NTFY_TOPIC=your-topic uv run checker.py      # actually push
+uv run checker.py                                        # default account
+uv run checker.py club-a club-b                          # several accounts
+uv run checker.py https://bookwhen.com/someclub          # full URL
+NTFY_TOPIC=your-topic uv run checker.py                  # actually push
 ```
 
 ## Notes & limits
