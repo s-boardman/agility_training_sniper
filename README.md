@@ -7,7 +7,8 @@ and pushes a phone notification when:
 2. **An existing event becomes bookable** (goes from "Fully booked" to open spots)
 
 Runs on GitHub Actions every 5 minutes; notifications arrive via
-[ntfy.sh](https://ntfy.sh) push. No dependencies (Python stdlib only).
+[ntfy.sh](https://ntfy.sh) push. Managed with [uv](https://docs.astral.sh/uv/);
+the checker itself needs no third-party packages.
 
 ## Setup
 
@@ -54,8 +55,8 @@ Optional extras (Settings → Secrets / Variables):
 Run locally (prints notifications instead of sending when `NTFY_TOPIC` is unset):
 
 ```bash
-python3 checker.py
-NTFY_TOPIC=your-topic python3 checker.py   # actually push
+uv run checker.py                            # dry-run to stdout
+NTFY_TOPIC=your-topic uv run checker.py      # actually push
 ```
 
 ## Notes & limits

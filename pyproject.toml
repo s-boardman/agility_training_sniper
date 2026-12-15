@@ -1,0 +1,8 @@
+[project]
+name = "agility-training-sniper"
+version = "0.1.0"
+description = "Watches the Woofits Agility BookWhen page and pushes ntfy notifications for new events and booking openings"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []

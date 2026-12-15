@@ -21,16 +21,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
         with:
-          python-version: "3.12"
+          enable-cache: true
 
       - name: Check for new/open events
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
-        run: python checker.py
+        run: uv run --no-sync python checker.py
 
       - name: Persist state
         run: |
