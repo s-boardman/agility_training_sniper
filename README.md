@@ -56,7 +56,10 @@ Optional extras (Settings → Secrets / Variables):
 
 - `checker.py` fetches each account's BookWhen page, which server-renders every
   upcoming event as a table row with a code like `ev-sr623-20261219093000`
-  (the code contains the start date/time).
+  (the code contains the start date/time). Busy accounts only render the first
+  20 rows; the checker follows the page's "Show more..." pagination
+  (`GET <account>/calendar_items` with the page's `data-options` JSON) until
+  the agenda is exhausted, so far-out events are covered too.
 - Rows showing BookWhen's `sold_out` icon ("Fully booked") are treated as not
   bookable; a row losing that icon means spots opened up.
 - Seen events are stored per account in `state/<account>.json`, which the

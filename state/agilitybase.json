@@ -126,6 +126,12 @@
       "starts": "Thu 24 Dec 2026, 14:00",
       "title": "Agility Base - Self Hire"
     },
+    "ev-sbh2y-20261224150000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Thu 24 Dec 2026, 15:00",
+      "title": "Agility Base - Self Hire"
+    },
     "ev-sjz0h-20261222070000": {
       "bookable": true,
       "first_seen": "2026-12-20T21:28:42Z",
@@ -136,6 +142,84 @@
       "bookable": true,
       "first_seen": "2026-12-20T21:28:42Z",
       "starts": "Tue 22 Dec 2026, 08:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226070000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 07:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226080000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 08:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226090000": {
+      "bookable": false,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 09:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226100000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 10:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226110000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 11:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226120000": {
+      "bookable": false,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 12:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226130000": {
+      "bookable": false,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 13:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226140000": {
+      "bookable": false,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 14:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226150000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 15:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226160000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 16:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226170000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 17:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226180000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 18:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-sk2ez-20261226190000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sat 26 Dec 2026, 19:00",
       "title": "Agility Base - Self Hire"
     },
     "ev-skxtg-20261223070000": {
@@ -191,7 +275,43 @@
       "first_seen": "2026-12-22T14:48:32Z",
       "starts": "Wed 23 Dec 2026, 21:00",
       "title": "Agility Base - Self Hire"
+    },
+    "ev-srl2g-20261227070000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sun 27 Dec 2026, 07:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-srl2g-20261227080000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sun 27 Dec 2026, 08:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-srl2g-20261227090000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sun 27 Dec 2026, 09:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-srl2g-20261227100000": {
+      "bookable": false,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sun 27 Dec 2026, 10:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-srl2g-20261227110000": {
+      "bookable": false,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sun 27 Dec 2026, 11:00",
+      "title": "Agility Base - Self Hire"
+    },
+    "ev-srl2g-20261227120000": {
+      "bookable": true,
+      "first_seen": "2026-12-22T14:55:55Z",
+      "starts": "Sun 27 Dec 2026, 12:00",
+      "title": "Agility Base - Self Hire"
     }
   },
-  "updated": "2026-12-22T14:48:32Z"
+  "updated": "2026-12-22T14:55:55Z"
 }
