@@ -30,8 +30,11 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
+from typing import Optional
 from datetime import datetime, timezone
+from urllib.parse import urljoin
 
 # Env vars are read with `or` fallbacks because GitHub Actions sets them to an
 # empty string when the corresponding repo variable/secret is unset, and an
@@ -56,10 +59,16 @@ def url_for_account(target: str) -> str:
     return f"https://bookwhen.com/{target.strip('/')}"
 
 
-def fetch(url: str) -> str:
-    req = urllib.request.Request(
-        url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"}
-    )
+MAX_PAGES = 50  # safety bound on show-more pagination
+
+
+def fetch(url: str, ajax: bool = False) -> str:
+    headers = {"User-Agent": USER_AGENT, "Accept": "text/html"}
+    if ajax:
+        # BookWhen's show-more endpoint returns a JavaScript snippet.
+        headers = {"User-Agent": USER_AGENT, "Accept": "*/*",
+                   "X-Requested-With": "XMLHttpRequest"}
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8", "replace")
 
@@ -126,6 +135,99 @@ def parse_events(html: str) -> dict:
     return events
 
 
+def _options_from_html(html: str) -> Optional[dict]:
+    m = re.search(r'data-options="([^"]*)"', html)
+    if not m:
+        return None
+    try:
+        return json.loads(_html_attr_unescape(m.group(1)))
+    except ValueError:
+        return None
+
+
+def _html_attr_unescape(text: str) -> str:
+    # The data-options attribute is HTML-escaped JSON (&quot; etc.).
+    return text.replace("&quot;", '"').replace("&amp;", "&") \
+               .replace("&lt;", "<").replace("&gt;", ">").replace("&#39;", "'")
+
+
+def _ajax_params(options: dict) -> str:
+    """Serialize options like jQuery does for the calendar_items request."""
+    params = []
+    for key, value in options.items():
+        if value is None:
+            continue
+        if isinstance(value, list):
+            params.extend((f"{key}[]", item) for item in value)
+        else:
+            params.append((key, value))
+    return urllib.parse.urlencode(params)
+
+
+def _extract_rows(js: str) -> Optional[str]:
+    """Pull the HTML rows out of the replaceWith("...") JS string."""
+    m = re.search(r'replaceWith\(("(?:[^"\\]|\\.)*")\)', js, re.S)
+    if not m:
+        return None
+    try:
+        # The payload is a JS string literal; JSON string syntax is a subset
+        # (it even allows \/), so json.loads decodes it.
+        return json.loads(m.group(1))
+    except ValueError:
+        return None
+
+
+def _next_options(js: str) -> Optional[dict]:
+    m = re.search(r"app\.agendaList\.options\s*=\s*(\{.*?\})\s*;", js, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        return None
+
+
+def fetch_all_events(page_url: str) -> dict:
+    """Fetch the agenda, following BookWhen's 'Show more...' pagination.
+
+    Busy accounts render only the first 20 rows; the rest load from
+    GET <account>/calendar_items with the data-options JSON as query params.
+    The response carries the next rows plus updated options, and keeps the
+    show_more button in the footer only while further pages exist.
+    """
+    html = fetch(page_url)
+    events = parse_events(html)
+
+    options = _options_from_html(html)
+    update_url = re.search(r'data-update-url="([^"]*)"', html)
+    if not options or not update_url or 'data-hook="show_more"' not in html:
+        return events  # single-page agenda
+
+    endpoint = urljoin(page_url, update_url.group(1))
+    for _ in range(MAX_PAGES):
+        options["offset"] = options.get("row_count", len(events))
+        js = fetch(f"{endpoint}?{_ajax_params(options)}", ajax=True)
+
+        rows_html = _extract_rows(js)
+        if rows_html is None:
+            break
+        new_events = parse_events(rows_html)
+        if not new_events:
+            break
+        events.update(new_events)
+
+        next_options = _next_options(js)
+        if next_options:
+            options = next_options
+        # The footer HTML arrives inside a JS string with escaped quotes
+        # (data-hook=\"show_more\"), so match the button's plain-text label
+        # rather than the attribute.
+        if "Show more" not in js:
+            break  # footer no longer offers another page
+
+    return events
+
+
 def notify(account: str, title: str, message: str, click_url: str) -> str:
     title = f"[{account}] {title}"
     if not NTFY_TOPIC:
@@ -165,12 +267,10 @@ def check_account(target: str) -> int:
     state_file = os.path.join(STATE_DIR, f"{re.sub(r'[^A-Za-z0-9._-]', '_', account)}.json")
 
     try:
-        html = fetch(page_url)
+        events = fetch_all_events(page_url)
     except urllib.error.URLError as exc:
         print(f"ERROR: could not fetch {page_url}: {exc}", file=sys.stderr)
         return 1
-
-    events = parse_events(html)
     if not events:
         print(f"ERROR: parsed no events for {page_url} - layout may have changed",
               file=sys.stderr)
