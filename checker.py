@@ -219,7 +219,10 @@ def fetch_all_events(page_url: str) -> dict:
         next_options = _next_options(js)
         if next_options:
             options = next_options
-        if 'data-hook="show_more"' not in js:
+        # The footer HTML arrives inside a JS string with escaped quotes
+        # (data-hook=\"show_more\"), so match the button's plain-text label
+        # rather than the attribute.
+        if "Show more" not in js:
             break  # footer no longer offers another page
 
     return events
