@@ -33,9 +33,12 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
-STATE_DIR = os.environ.get("STATE_DIR", "state")
-NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
-NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
+# Env vars are read with `or` fallbacks because GitHub Actions sets them to an
+# empty string when the corresponding repo variable/secret is unset, and an
+# empty string must not override the defaults.
+STATE_DIR = os.environ.get("STATE_DIR") or "state"
+NTFY_SERVER = (os.environ.get("NTFY_SERVER") or "https://ntfy.sh").rstrip("/")
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC") or ""
 NTFY_TOKEN = os.environ.get("NTFY_TOKEN", "")
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) agility-training-sniper/1.0"
