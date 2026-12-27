@@ -12,18 +12,36 @@
       "starts": "Sat 19 Dec 2026, 14:00",
       "title": "Agility Base with Ian Law - Grade 5-7 (Advanced)"
     },
+    "ev-spld2-20270131114500": {
+      "bookable": true,
+      "first_seen": "2026-12-27T22:50:15Z",
+      "starts": "Sun 31 Jan 2027, 11:45",
+      "title": "Agility Base with Ian Law - Novice (G2-4 ish)"
+    },
     "ev-sr623-20261219093000": {
       "bookable": false,
       "first_seen": "2026-12-15T18:03:39Z",
       "starts": "Sat 19 Dec 2026, 09:30",
       "title": "Agility Base with Ian Law - Puppies, Young Dogs and Pre-comp"
     },
+    "ev-sroc9-20270131093000": {
+      "bookable": true,
+      "first_seen": "2026-12-27T22:50:15Z",
+      "starts": "Sun 31 Jan 2027, 09:30",
+      "title": "Agility Base with Ian Law - Puppies, YD and Pre-comp"
+    },
     "ev-stkmr-20261219114500": {
       "bookable": false,
       "first_seen": "2026-12-15T18:03:39Z",
       "starts": "Sat 19 Dec 2026, 11:45",
       "title": "Agility Base with Ian Law - Grade 2-4 (Novice)"
+    },
+    "ev-sx8bg-20270131140000": {
+      "bookable": true,
+      "first_seen": "2026-12-27T22:50:15Z",
+      "starts": "Sun 31 Jan 2027, 14:00",
+      "title": "Agility Base with Ian Law - Advanced (G5-7 ish)"
     }
   },
-  "updated": "2026-12-27T18:26:38Z"
+  "updated": "2026-12-27T22:50:15Z"
 }
