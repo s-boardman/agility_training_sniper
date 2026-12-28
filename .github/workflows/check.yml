@@ -59,6 +59,9 @@ jobs:
             while IFS= read -r kw; do ARGS+=(--exclude "$kw"); done < <(jq -r '.exclude[]?' <<<"$ITEM")
           fi
           echo "Checking: ${ARGS[*]}"
+          # Remember the account name for the state commit below. Reading it
+          # from a file avoids stringifying object matrix items in expressions.
+          echo "${ARGS[0]}" > .account-name
           uv run --no-sync python checker.py "${ARGS[@]}"
 
       - name: Persist state
@@ -67,7 +70,7 @@ jobs:
           git config user.email "bookwhen-bot@users.noreply.github.com"
           git add state/
           if ! git diff --cached --quiet; then
-            git commit -m "Update event state"
+            git commit -m "Update event state ($(cat .account-name))"
             # Parallel matrix jobs commit different state files and may race
             # on push; rebase (no conflicts possible) and retry.
             for i in 1 2 3 4 5; do
