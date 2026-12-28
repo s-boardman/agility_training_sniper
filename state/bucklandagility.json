@@ -1,0 +1,11 @@
+{
+  "events": {
+    "ev-sbuuu-20270129000000": {
+      "bookable": false,
+      "first_seen": "2026-12-28T17:25:55Z",
+      "starts": "Fri 29 Jan 2027, 00:00",
+      "title": "BARRIE JAMES Training"
+    }
+  },
+  "updated": "2026-12-28T17:25:55Z"
+}
