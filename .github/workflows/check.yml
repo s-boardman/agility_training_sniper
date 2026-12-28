@@ -22,9 +22,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Set the repo variable ACCOUNTS to a JSON array of BookWhen account
-        # names, e.g. ["woofitsagility","someotherclub"]. Nothing runs when
-        # ACCOUNTS is unset.
+        # Set the repo variable ACCOUNTS to a JSON array, e.g.
+        #   ["woofitsagility", "agilitybase"]
+        # or with per-account keyword filters:
+        #   [{"account": "agilitybase", "exclude": ["Self Hire"]},
+        #    {"account": "otherclub", "include": ["Grand Prix"]}]
+        # Nothing runs when ACCOUNTS is unset.
         account: ${{ fromJSON(vars.ACCOUNTS || '[]') }}
     steps:
       - uses: actions/checkout@v4
@@ -39,17 +42,32 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
-        run: uv run --no-sync python checker.py "${{ matrix.account }}"
+          # Matrix item as JSON: either a plain account-name string or an
+          # object {"account": "...", "include": [...], "exclude": [...]}.
+          ITEM: ${{ toJSON(matrix.account) }}
+        run: |
+          if [[ "$(jq -r type <<<"$ITEM")" == "string" ]]; then
+            mapfile -t ARGS < <(jq -r . <<<"$ITEM")
+          else
+            ACCOUNT=$(jq -r '.account // empty' <<<"$ITEM")
+            if [[ -z "$ACCOUNT" ]]; then
+              echo "Invalid ACCOUNTS entry (expected {\"account\": \"name\", ...}): $ITEM" >&2
+              exit 1
+            fi
+            ARGS=("$ACCOUNT")
+            while IFS= read -r kw; do ARGS+=(--include "$kw"); done < <(jq -r '.include[]?' <<<"$ITEM")
+            while IFS= read -r kw; do ARGS+=(--exclude "$kw"); done < <(jq -r '.exclude[]?' <<<"$ITEM")
+          fi
+          echo "Checking: ${ARGS[*]}"
+          uv run --no-sync python checker.py "${ARGS[@]}"
 
       - name: Persist state
-        env:
-          ACCOUNT: ${{ matrix.account }}
         run: |
           git config user.name "bookwhen-bot"
           git config user.email "bookwhen-bot@users.noreply.github.com"
           git add state/
           if ! git diff --cached --quiet; then
-            git commit -m "Update event state ($ACCOUNT)"
+            git commit -m "Update event state"
             # Parallel matrix jobs commit different state files and may race
             # on push; rebase (no conflicts possible) and retry.
             for i in 1 2 3 4 5; do
