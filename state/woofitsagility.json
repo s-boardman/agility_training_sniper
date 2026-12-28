@@ -13,7 +13,7 @@
       "title": "Agility Base with Ian Law - Grade 5-7 (Advanced)"
     },
     "ev-spld2-20270131114500": {
-      "bookable": true,
+      "bookable": false,
       "first_seen": "2026-12-27T22:50:15Z",
       "starts": "Sun 31 Jan 2027, 11:45",
       "title": "Agility Base with Ian Law - Novice (G2-4 ish)"
@@ -37,11 +37,11 @@
       "title": "Agility Base with Ian Law - Grade 2-4 (Novice)"
     },
     "ev-sx8bg-20270131140000": {
-      "bookable": true,
+      "bookable": false,
       "first_seen": "2026-12-27T22:50:15Z",
       "starts": "Sun 31 Jan 2027, 14:00",
       "title": "Agility Base with Ian Law - Advanced (G5-7 ish)"
     }
   },
-  "updated": "2026-12-28T02:47:02Z"
+  "updated": "2026-12-28T16:20:25Z"
 }
