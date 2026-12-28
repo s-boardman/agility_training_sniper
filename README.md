@@ -16,11 +16,37 @@ Set a repository **variable** (Settings → Secrets and variables → Actions �
 Variables tab → New repository variable):
 
 - Name: `ACCOUNTS`
-- Value: a JSON array of account names, e.g. `["woofitsagility", "rivercitysewing"]`
+- Value: a JSON array. Entries are either a plain account-name string or an
+  object with optional keyword filters:
+
+```json
+[
+  "woofitsagility",
+  {"account": "agilitybase", "exclude": ["Self Hire"]},
+  {"account": "otherclub", "include": ["Grand Prix", "Championship"]}
+]
+```
 
 The workflow's matrix expands over that list and checks every account in
 parallel. A new account always seeds its state on the first run, so adding one
 never triggers a notification flood. Nothing runs until `ACCOUNTS` is set.
+
+### Keyword filters
+
+Filters are **case-insensitive substring matches on the event title**:
+
+- `include`: notify only when the title contains **any** of the keywords
+  (empty/absent = include everything)
+- `exclude`: suppress when the title contains **any** of the keywords;
+  **exclusions always win** over inclusions
+
+Filters apply at **notification time only** — every event is still tracked in
+state, so editing filters never causes a notification flood. They apply to new
+events and booking openings, not retroactively to events already in state.
+
+The ntfy topic stays in the `NTFY_TOPIC` secret; all accounts share it, and
+notifications are prefixed with the account name. (In the Actions UI, jobs for
+object entries are labelled with the entry's JSON.)
 
 ## Setup
 
@@ -74,8 +100,14 @@ Run locally (prints notifications instead of sending when `NTFY_TOPIC` is unset)
 uv run checker.py woofitsagility                         # one account
 uv run checker.py club-a club-b                          # several accounts
 uv run checker.py https://bookwhen.com/someclub          # full URL
+uv run checker.py agilitybase --exclude "Self Hire"      # keyword filters
+uv run checker.py agilitybase --include "Grand Prix" --exclude "Self Hire"
 NTFY_TOPIC=your-topic uv run checker.py woofitsagility   # actually push
 ```
+
+Note: `--include`/`--exclude` apply to every account in the invocation, so run
+separately per account when each needs different filters (which is how the
+Actions workflow calls it).
 
 ## Notes & limits
 

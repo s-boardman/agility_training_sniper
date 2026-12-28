@@ -11,6 +11,7 @@ Usage:
     uv run checker.py woofitsagility   # account name -> https://bookwhen.com/<name>
     uv run checker.py club-a club-b    # any number of accounts
     uv run checker.py https://bookwhen.com/someclub   # full URL also works
+    uv run checker.py agilitybase --exclude "Self Hire"   # keyword filters
 
 Stdlib only - no dependencies. State is kept per account in
 state/<account>.json so it works both locally and in CI (GitHub Actions
@@ -258,7 +259,21 @@ def load_state(path: str) -> dict:
     return {"events": {}}
 
 
-def check_account(target: str) -> int:
+def title_allowed(title: str, includes: list, excludes: list) -> bool:
+    """Case-insensitive substring filter on the event title.
+
+    include: empty = allow all, otherwise any keyword must match.
+    exclude: any matching keyword suppresses. Exclusions win over inclusions.
+    """
+    t = title.lower()
+    if any(k.lower() in t for k in excludes):
+        return False
+    if includes and not any(k.lower() in t for k in includes):
+        return False
+    return True
+
+
+def check_account(target: str, includes: list, excludes: list) -> int:
     """Check one account/page. Returns a process exit code."""
     page_url = os.environ.get("PAGE_URL") or url_for_account(target)
     account = target if not target.startswith("http") else (
@@ -283,6 +298,15 @@ def check_account(target: str) -> int:
 
     notifications = []
 
+    def consider(kind: str, ev: dict) -> None:
+        # Filters apply at notification time only: state above is always
+        # updated, so changing filters never causes a notification flood.
+        if title_allowed(ev["title"], includes, excludes):
+            notifications.append((
+                kind,
+                f'{ev["title"]}\n{ev["starts"]}\n{page_url}',
+            ))
+
     for code, ev in sorted(events.items()):
         prev = old.get(code)
         if prev is None:
@@ -290,23 +314,14 @@ def check_account(target: str) -> int:
             if first_run:
                 continue  # seed quietly on the very first run
             if ev["bookable"]:
-                notifications.append((
-                    "New event + booking OPEN",
-                    f'{ev["title"]}\n{ev["starts"]}\n{page_url}',
-                ))
+                consider("New event + booking OPEN", ev)
             else:
-                notifications.append((
-                    "New event posted",
-                    f'{ev["title"]}\n{ev["starts"]}\n{page_url}',
-                ))
+                consider("New event posted", ev)
         else:
             bookable_now = ev["bookable"] and not prev.get("bookable")
             old[code] = {**ev, "first_seen": prev.get("first_seen", now)}
             if bookable_now:
-                notifications.append((
-                    "Booking OPEN",
-                    f'{ev["title"]}\n{ev["starts"]}\n{page_url}',
-                ))
+                consider("Booking OPEN", ev)
 
     state["updated"] = now
     os.makedirs(STATE_DIR, exist_ok=True)
@@ -333,9 +348,31 @@ def main() -> int:
         nargs="+",
         help="BookWhen account name(s) or full URL(s)",
     )
+    parser.add_argument(
+        "--include",
+        action="append",
+        default=[],
+        metavar="KEYWORD",
+        help="Only notify for events whose title contains any of these "
+             "keywords (case-insensitive substring). Repeatable. "
+             "Applies to every account in this invocation.",
+    )
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="KEYWORD",
+        help="Never notify for events whose title contains any of these "
+             "keywords (case-insensitive substring). Repeatable. "
+             "Exclusions win over inclusions.",
+    )
     args = parser.parse_args()
 
-    codes = [check_account(t) for t in args.accounts]
+    # Drop empty keywords so e.g. --exclude "" cannot suppress everything.
+    includes = [k for k in args.include if k]
+    excludes = [k for k in args.exclude if k]
+
+    codes = [check_account(t, includes, excludes) for t in args.accounts]
     return 0 if all(c == 0 for c in codes) else 1
 
 
