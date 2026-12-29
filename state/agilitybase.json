@@ -67,7 +67,7 @@
       "title": "Agility Base - Self Hire"
     },
     "ev-s0knd-20270123130000": {
-      "bookable": true,
+      "bookable": false,
       "first_seen": "2026-12-22T14:59:38Z",
       "starts": "Sat 23 Jan 2027, 13:00",
       "title": "Agility Base - Self Hire"
@@ -451,7 +451,7 @@
       "title": "Agility Base - Self Hire"
     },
     "ev-s47lx-20261230090000": {
-      "bookable": false,
+      "bookable": true,
       "first_seen": "2026-12-22T14:59:38Z",
       "starts": "Wed 30 Dec 2026, 09:00",
       "title": "Training with Iain Patz"
@@ -2263,7 +2263,7 @@
       "title": "Agility Base - Self Hire"
     },
     "ev-sulvg-20261230190000": {
-      "bookable": true,
+      "bookable": false,
       "first_seen": "2026-12-22T14:59:38Z",
       "starts": "Wed 30 Dec 2026, 19:00",
       "title": "Agility Base - Self Hire"
@@ -2599,5 +2599,5 @@
       "title": "Training with Iain Patz"
     }
   },
-  "updated": "2026-12-28T17:30:26Z"
+  "updated": "2026-12-29T00:58:53Z"
 }
