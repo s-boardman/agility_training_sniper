@@ -1,11 +1,287 @@
 {
   "events": {
+    "ev-s7f01-20270401000000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Thu 01 Apr 2027, 00:00",
+      "title": "BARRIE JAMES Training"
+    },
+    "ev-s9v5t-20270219100000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 19 Feb 2027, 10:00",
+      "title": "Arena Hire"
+    },
+    "ev-s9v5t-20270219110000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 19 Feb 2027, 11:00",
+      "title": "Arena Hire"
+    },
+    "ev-s9v5t-20270219120000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 19 Feb 2027, 12:00",
+      "title": "Arena Hire"
+    },
+    "ev-s9v5t-20270219130000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 19 Feb 2027, 13:00",
+      "title": "Arena Hire"
+    },
+    "ev-s9v5t-20270219140000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 19 Feb 2027, 14:00",
+      "title": "Arena Hire"
+    },
+    "ev-s9v5t-20270219150000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 19 Feb 2027, 15:00",
+      "title": "Arena Hire"
+    },
+    "ev-sawva-20270115100000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 15 Jan 2027, 10:00",
+      "title": "Arena Hire"
+    },
+    "ev-sawva-20270115110000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 15 Jan 2027, 11:00",
+      "title": "Arena Hire"
+    },
+    "ev-sawva-20270115120000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 15 Jan 2027, 12:00",
+      "title": "Arena Hire"
+    },
+    "ev-sawva-20270115130000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 15 Jan 2027, 13:00",
+      "title": "Arena Hire"
+    },
+    "ev-sawva-20270115140000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 15 Jan 2027, 14:00",
+      "title": "Arena Hire"
+    },
+    "ev-sawva-20270115150000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 15 Jan 2027, 15:00",
+      "title": "Arena Hire"
+    },
     "ev-sbuuu-20270129000000": {
       "bookable": false,
       "first_seen": "2026-12-28T17:25:55Z",
       "starts": "Fri 29 Jan 2027, 00:00",
       "title": "BARRIE JAMES Training"
+    },
+    "ev-sckyb-20270514000000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 14 May 2027, 00:00",
+      "title": "BARRIE JAMES Training"
+    },
+    "ev-sfd0x-20270212100000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 12 Feb 2027, 10:00",
+      "title": "Arena Hire"
+    },
+    "ev-sfd0x-20270212110000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 12 Feb 2027, 11:00",
+      "title": "Arena Hire"
+    },
+    "ev-sfd0x-20270212120000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 12 Feb 2027, 12:00",
+      "title": "Arena Hire"
+    },
+    "ev-sfd0x-20270212130000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 12 Feb 2027, 13:00",
+      "title": "Arena Hire"
+    },
+    "ev-sfd0x-20270212140000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 12 Feb 2027, 14:00",
+      "title": "Arena Hire"
+    },
+    "ev-sfd0x-20270212150000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 12 Feb 2027, 15:00",
+      "title": "Arena Hire"
+    },
+    "ev-ski29-20270122100000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 22 Jan 2027, 10:00",
+      "title": "Arena Hire"
+    },
+    "ev-ski29-20270122110000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 22 Jan 2027, 11:00",
+      "title": "Arena Hire"
+    },
+    "ev-ski29-20270122120000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 22 Jan 2027, 12:00",
+      "title": "Arena Hire"
+    },
+    "ev-ski29-20270122130000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 22 Jan 2027, 13:00",
+      "title": "Arena Hire"
+    },
+    "ev-ski29-20270122140000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 22 Jan 2027, 14:00",
+      "title": "Arena Hire"
+    },
+    "ev-ski29-20270122150000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 22 Jan 2027, 15:00",
+      "title": "Arena Hire"
+    },
+    "ev-sl9mn-20270325000000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Thu 25 Mar 2027, 00:00",
+      "title": "CHLOE BROWN Training Day"
+    },
+    "ev-slo50-20270205100000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 05 Feb 2027, 10:00",
+      "title": "Arena Hire"
+    },
+    "ev-slo50-20270205110000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 05 Feb 2027, 11:00",
+      "title": "Arena Hire"
+    },
+    "ev-slo50-20270205120000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 05 Feb 2027, 12:00",
+      "title": "Arena Hire"
+    },
+    "ev-slo50-20270205130000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 05 Feb 2027, 13:00",
+      "title": "Arena Hire"
+    },
+    "ev-slo50-20270205140000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 05 Feb 2027, 14:00",
+      "title": "Arena Hire"
+    },
+    "ev-slo50-20270205150000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 05 Feb 2027, 15:00",
+      "title": "Arena Hire"
+    },
+    "ev-smy1u-20270429000000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Thu 29 Apr 2027, 00:00",
+      "title": "CHLOE BROWN Training Day"
+    },
+    "ev-sseth-20270226100000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 26 Feb 2027, 10:00",
+      "title": "Arena Hire"
+    },
+    "ev-sseth-20270226110000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 26 Feb 2027, 11:00",
+      "title": "Arena Hire"
+    },
+    "ev-sseth-20270226120000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 26 Feb 2027, 12:00",
+      "title": "Arena Hire"
+    },
+    "ev-sseth-20270226130000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 26 Feb 2027, 13:00",
+      "title": "Arena Hire"
+    },
+    "ev-sseth-20270226140000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 26 Feb 2027, 14:00",
+      "title": "Arena Hire"
+    },
+    "ev-sseth-20270226150000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 26 Feb 2027, 15:00",
+      "title": "Arena Hire"
+    },
+    "ev-sxgqx-20270108100000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 08 Jan 2027, 10:00",
+      "title": "Arena Hire"
+    },
+    "ev-sxgqx-20270108110000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 08 Jan 2027, 11:00",
+      "title": "Arena Hire"
+    },
+    "ev-sxgqx-20270108120000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 08 Jan 2027, 12:00",
+      "title": "Arena Hire"
+    },
+    "ev-sxgqx-20270108130000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 08 Jan 2027, 13:00",
+      "title": "Arena Hire"
+    },
+    "ev-sxgqx-20270108140000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 08 Jan 2027, 14:00",
+      "title": "Arena Hire"
+    },
+    "ev-sxgqx-20270108150000": {
+      "bookable": true,
+      "first_seen": "2026-12-29T14:54:03Z",
+      "starts": "Fri 08 Jan 2027, 15:00",
+      "title": "Arena Hire"
     }
   },
-  "updated": "2026-12-29T00:58:47Z"
+  "updated": "2026-12-29T14:54:03Z"
 }
