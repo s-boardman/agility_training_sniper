@@ -12,11 +12,47 @@
       "starts": "Thu 21 Jan 2027, 19:00",
       "title": "A3 / J3 Agility with Ian Law (S Wales sessions)"
     },
+    "ev-s3yj0-20270114190000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Thu 14 Jan 2027, 19:00",
+      "title": "Thursday 7pm - Cooper, Cooper, Poppy, Pringle & Rosie"
+    },
+    "ev-s5oz8-20270112160000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Tue 12 Jan 2027, 16:00",
+      "title": "Tuesday 4pm - Beyond Grade 7"
+    },
+    "ev-s81xg-20270112200000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Tue 12 Jan 2027, 20:00",
+      "title": "Tuesday 8pm - Daniel, Eclipse, Kizzee, Olive & Shahla"
+    },
     "ev-sbll1-20261219140000": {
       "bookable": false,
       "first_seen": "2026-12-15T18:03:39Z",
       "starts": "Sat 19 Dec 2026, 14:00",
       "title": "Agility Base with Ian Law - Grade 5-7 (Advanced)"
+    },
+    "ev-sdcpa-20270111200000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Mon 11 Jan 2027, 20:00",
+      "title": "Monday 8pm - Bridget, Ekko, Katya and Lottie"
+    },
+    "ev-sdmmv-20270114180000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Thu 14 Jan 2027, 18:00",
+      "title": "Thursday 6pm - Cody, Daphne, Ozzie, Rolo & Ruby"
+    },
+    "ev-seaia-20270114160000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Thu 14 Jan 2027, 16:00",
+      "title": "Thursday 4pm - Archie, Herbie & Nellie (and SPACE)"
     },
     "ev-skkmx-20270107190000": {
       "bookable": true,
@@ -29,6 +65,12 @@
       "first_seen": "2026-12-29T21:47:54Z",
       "starts": "Mon 11 Jan 2027, 17:30",
       "title": "Monday 5:30pm -  Bo, Cody, Nova, Sigourney Weaver & Zephyr"
+    },
+    "ev-sp1xn-20270112180000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Tue 12 Jan 2027, 18:00",
+      "title": "Tuesday 6pm - Jackson, Pixel, Zuko and Z-dog"
     },
     "ev-spld2-20270131114500": {
       "bookable": false,
@@ -47,6 +89,12 @@
       "first_seen": "2026-12-27T22:50:15Z",
       "starts": "Sun 31 Jan 2027, 09:30",
       "title": "Agility Base with Ian Law - Puppies, YD and Pre-comp"
+    },
+    "ev-sthvs-20270112190000": {
+      "bookable": true,
+      "first_seen": "2027-01-01T21:40:04Z",
+      "starts": "Tue 12 Jan 2027, 19:00",
+      "title": "Tuesday 7pm - Arlo, Bella, Carla, Lyra and Via"
     },
     "ev-stkmr-20261219114500": {
       "bookable": false,
@@ -67,5 +115,5 @@
       "title": "Agility Base with Ian Law - Advanced (G5-7 ish)"
     }
   },
-  "updated": "2027-01-01T14:51:40Z"
+  "updated": "2027-01-01T21:40:04Z"
 }
