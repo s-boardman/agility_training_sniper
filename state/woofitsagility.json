@@ -7,7 +7,7 @@
       "title": "New Year Base with Abi Doxford and Ian Law"
     },
     "ev-s1nxl-20270121190000": {
-      "bookable": true,
+      "bookable": false,
       "first_seen": "2026-12-29T14:54:02Z",
       "starts": "Thu 21 Jan 2027, 19:00",
       "title": "A3 / J3 Agility with Ian Law (S Wales sessions)"
@@ -67,5 +67,5 @@
       "title": "Agility Base with Ian Law - Advanced (G5-7 ish)"
     }
   },
-  "updated": "2026-12-31T21:19:42Z"
+  "updated": "2027-01-01T02:38:48Z"
 }
